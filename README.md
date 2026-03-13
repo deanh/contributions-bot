@@ -4,7 +4,7 @@ A Claude Code plugin that reviews codebases against project-specific engineering
 
 ## How it works
 
-1. Place a `CONTRIBUTIONS_BOT.md` file at the root of any project, containing your engineering standards (coding style, error handling, naming conventions, linting rules, etc.)
+1. Place a `CONTRIBUTIONS_BOT.md` file at the root of any project, containing your engineering standards (coding style, error handling, naming conventions, linting rules, etc.). If not found, the plugin will also look for `CONTRIBUTIONS.md` or `CONTRIBUTIONS`.
 2. Run `/review` or ask Claude to "check code against contribution guidelines"
 3. Choose a scope: entire codebase, staged git changes, or specific files
 4. A reviewer agent audits the code and returns a structured violation report
