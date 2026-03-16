@@ -1,6 +1,6 @@
 {
   "name": "contributions-bot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Review codebases against project-specific CONTRIBUTING_BOT.md engineering standards and apply fixes.",
   "author": {
     "name": "Harry Hudson"
