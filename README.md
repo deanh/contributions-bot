@@ -1,10 +1,10 @@
 # contributions-bot
 
-A Claude Code plugin that reviews codebases against project-specific engineering standards defined in a `CONTRIBUTIONS_BOT.md` file.
+A Claude Code plugin that reviews codebases against project-specific engineering standards defined in a `CONTRIBUTING_BOT.md` file.
 
 ## How it works
 
-1. Place a `CONTRIBUTIONS_BOT.md` file at the root of any project, containing your engineering standards (coding style, error handling, naming conventions, linting rules, etc.). If not found, the plugin will also look for `CONTRIBUTIONS.md` or `CONTRIBUTIONS`.
+1. Place a `CONTRIBUTING_BOT.md` file at the root of any project, containing your engineering standards (coding style, error handling, naming conventions, linting rules, etc.). If not found, the plugin will also look for `CONTRIBUTING.md` or `CONTRIBUTING`.
 2. Run `/review` or ask Claude to "check code against contribution guidelines"
 3. Choose a scope: entire codebase, staged git changes, or specific files
 4. A reviewer agent audits the code and returns a structured violation report
@@ -13,7 +13,7 @@ A Claude Code plugin that reviews codebases against project-specific engineering
 ## Prerequisites
 
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code) installed
-- A `CONTRIBUTIONS_BOT.md` file in the target project's root directory
+- A `CONTRIBUTING_BOT.md` file in the target project's root directory
 
 ## Installation
 
@@ -42,11 +42,11 @@ claude --plugin-dir /path/to/contributions-bot
 
 - "Review my code against the contribution guidelines"
 - "Check if this code follows project standards"
-- "Audit the codebase against CONTRIBUTIONS_BOT.md"
+- "Audit the codebase against CONTRIBUTING_BOT.md"
 
-## CONTRIBUTIONS_BOT.md format
+## CONTRIBUTING_BOT.md format
 
-The standards file is freeform Markdown. It can contain any engineering standards relevant to your project. See `skills/contributions-review/examples/sample-contributions-bot.md` for an example.
+The standards file is freeform Markdown. It can contain any engineering standards relevant to your project. See `skills/contributions-review/examples/sample-contributing-bot.md` for an example.
 
 ## Plugin components
 

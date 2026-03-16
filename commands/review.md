@@ -1,16 +1,16 @@
 ---
-description: Review codebase against CONTRIBUTIONS_BOT.md standards
+description: Review codebase against CONTRIBUTING_BOT.md standards
 argument-hint: [scope: all | staged | file/directory paths]
 allowed-tools: [Read, Write, Edit, Glob, Grep, "Bash(git:*)", Agent, AskUserQuestion]
 ---
 
 Check for a standards file in the current working directory. Search in this order:
 
-1. `CONTRIBUTIONS_BOT.md`
-2. `CONTRIBUTIONS.md`
-3. `CONTRIBUTIONS` (plain text)
+1. `CONTRIBUTING_BOT.md`
+2. `CONTRIBUTING.md`
+3. `CONTRIBUTING` (plain text)
 
-Use the first match found. If none exist, inform the user that no contributions/standards file was found in the current directory, suggest creating a `CONTRIBUTIONS_BOT.md`, and stop here.
+Use the first match found. If none exist, inform the user that no contributions/standards file was found in the current directory, suggest creating a `CONTRIBUTING_BOT.md`, and stop here.
 
 If a standards file was found:
 

@@ -1,6 +1,6 @@
 ---
 name: contributions-review
-description: This skill should be used when the user asks to "review code against contribution guidelines", "check code standards compliance", "audit codebase against CONTRIBUTIONS_BOT.md", "check if code follows project standards", "run contributions bot", "verify engineering standards", or mentions "CONTRIBUTIONS_BOT.md". Provides a workflow for auditing code against project-specific engineering standards defined in a CONTRIBUTIONS_BOT.md file.
+description: This skill should be used when the user asks to "review code against contribution guidelines", "check code standards compliance", "audit codebase against CONTRIBUTING_BOT.md", "check if code follows project standards", "run contributions bot", "verify engineering standards", or mentions "CONTRIBUTING_BOT.md". Provides a workflow for auditing code against project-specific engineering standards defined in a CONTRIBUTING_BOT.md file.
 allowed-tools: [Read, Write, Edit, Glob, Grep, "Bash(git:*)", Agent, AskUserQuestion]
 ---
 
@@ -8,7 +8,7 @@ allowed-tools: [Read, Write, Edit, Glob, Grep, "Bash(git:*)", Agent, AskUserQues
 
 ## Overview
 
-Audit a codebase against project-specific engineering standards defined in a `CONTRIBUTIONS_BOT.md` file. The standards file lives at the project root and can contain any project-specific rules — coding style, error handling patterns, naming conventions, build requirements, linting configuration, and more.
+Audit a codebase against project-specific engineering standards defined in a `CONTRIBUTING_BOT.md` file. The standards file lives at the project root and can contain any project-specific rules — coding style, error handling patterns, naming conventions, build requirements, linting configuration, and more.
 
 ## Workflow
 
@@ -16,11 +16,11 @@ Audit a codebase against project-specific engineering standards defined in a `CO
 
 Check for a standards file in the current working directory using Glob. Search in this order:
 
-1. `CONTRIBUTIONS_BOT.md`
-2. `CONTRIBUTIONS.md`
-3. `CONTRIBUTIONS` (plain text)
+1. `CONTRIBUTING_BOT.md`
+2. `CONTRIBUTING.md`
+3. `CONTRIBUTING` (plain text)
 
-Use the first match found. If none exist, inform the user that no contributions/standards file was found in the current directory, suggest creating a `CONTRIBUTIONS_BOT.md`, and stop.
+Use the first match found. If none exist, inform the user that no contributions/standards file was found in the current directory, suggest creating a `CONTRIBUTING_BOT.md`, and stop.
 
 ### Step 2: Determine Scope
 
@@ -38,7 +38,7 @@ For staged changes, run `git diff --cached --name-only` to get the file list.
 
 Launch the **contributions-reviewer** agent, providing:
 - The chosen review scope (and file list if applicable)
-- Clear instructions to read `CONTRIBUTIONS_BOT.md` and perform a thorough audit
+- Clear instructions to read `CONTRIBUTING_BOT.md` and perform a thorough audit
 
 The agent will read the standards document, explore the codebase within the chosen scope, and return a structured report of all violations found. Each violation includes the file path, line numbers, the standard violated, and an actionable fix description.
 
@@ -58,7 +58,7 @@ After applying fixes, briefly confirm what was changed.
 
 ## Important Notes
 
-- Only report violations of standards explicitly documented in CONTRIBUTIONS_BOT.md — do not invent additional standards or suggest improvements beyond the document
-- The CONTRIBUTIONS_BOT.md format is freeform — it can contain any project-specific engineering standards in any structure
+- Only report violations of standards explicitly documented in CONTRIBUTING_BOT.md — do not invent additional standards or suggest improvements beyond the document
+- The CONTRIBUTING_BOT.md format is freeform — it can contain any project-specific engineering standards in any structure
 - Skip binary files, build artifacts, lock files, and dependency directories (node_modules, target/, vendor/, .venv/) when auditing
 - If a standard is ambiguous, note the ambiguity rather than silently guessing
